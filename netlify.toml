@@ -1,0 +1,19 @@
+# Netlify configuration
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Build the Vite frontend into ./dist
+  command = "npm run build"
+  publish = "dist"
+  # Netlify auto-detects this folder, but we set it explicitly.
+  functions = "netlify/functions"
+
+[functions]
+  # Use the modern Node runtime for the functions.
+  node_bundler = "esbuild"
+
+# SPA fallback: send all non-function, non-asset routes to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
